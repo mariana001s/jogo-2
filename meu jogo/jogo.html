@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Início da Aventura</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #fundo-mar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("mar.png.png");
+      background-size: cover;
+      background-repeat: no-repeat;
+      animation: movimentoFundo 10s infinite linear;
+    }
+
+    @keyframes movimentoFundo {
+      0% {
+        transform: translate(0, 0);
+      }
+      25% {
+        transform: translate(5px, -5px);
+      }
+      50% {
+        transform: translate(-5px, 5px);
+      }
+      75% {
+        transform: translate(-5px, -5px);
+      }
+      100% {
+        transform: translate(0, 0);
+      }
+    }
+
+    #personagem-bob {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      bottom: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-image: url("bob.png.png");
+      background-size: contain;
+      background-repeat: no-repeat;
+      animation: nadando 0.5s infinite alternate;
+    }
+
+    @keyframes nadando {
+      0%, 100% {
+        transform: translate(-50%, -50%) scaleY(1);
+      }
+      50% {
+        transform: translate(-50%, -50%) scaleY(1.1);
+      }
+    }
+
+    #bloco {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      background-color: red;
+    }
+
+    #mensagem {
+      position: absolute;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 24px;
+      color: white;
+      background-color: rgba(0, 0, 0, 0.7);
+      padding: 10px;
+      display: none;
+    }
+
+    #pergunta {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 20px;
+      color: white;
+      background-color: rgba(0, 0, 0, 0.7);
+      padding: 10px;
+      display: none;
+    }
+
+    #resposta {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    button {
+      margin: 0 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div id="fundo-mar"></div>
+    <div id="personagem-bob"></div>
+    <div id="bloco"></div>
+    <div id="mensagem">E aí, jogador(A), pronto?</div>
+    <div id="pergunta">O que você quer fazer agora?</div>
+    <div id="resposta">
+      <button id="opcao1">Sim</button>
+      <button id="opcao2">Não</button>
+    </div>
+  </div>
+
+  <script>
+    const bob = document.getElementById("personagem-bob");
+    const bloco = document.getElementById("bloco");
+    const mensagem = document.getElementById("mensagem");
+    const pergunta = document.getElementById("pergunta");
+    const resposta = document.getElementById("resposta");
+
+    let bobX = window.innerWidth / 2;
+    let bobY = window.innerHeight / 2;
+    const bobSpeed = 5;
+    let blocoX = 100;
+    let blocoY = 100;
+    const blocoSpeed = 2;
+
+    // Definindo as direções do movimento do bloco
+    let blocoDX = blocoSpeed;
+    let blocoDY = blocoSpeed;
+
+    document.addEventListener("keydown", (e) => {
+      switch (e.key) {
+        case "a":
+          bobX -= bobSpeed;
+          break;
+        case "w":
+          bobY -= bobSpeed;
+          break;
+        case "d":
+          bobX += bobSpeed;
+          break;
+        case "s":
+          bobY += bobSpeed;
+          break;
+        default:
+          return;
+      }
+
+      bobX = Math.max(0, Math.min(window.innerWidth - bob.offsetWidth, bobX));
+      bobY = Math.max(0, Math.min(window.innerHeight - bob.offsetHeight, bobY));
+
+      bob.style.left = `${bobX}px`;
+      bob.style.top = `${bobY}px`;
+
+      if (isColidindo(bob, bloco)) {
+        mensagem.style.display = "block";
+        setTimeout(() => {
+          mensagem.style.display = "none";
+          pergunta.style.display = "block";
+          resposta.style.display = "flex";
+        }, 3000);
+      }
+    });
+
+    function isColidindo(elemento1, elemento2) {
+      const rect1 = elemento1.getBoundingClientRect();
+      const rect2 = elemento2.getBoundingClientRect();
+      return !(rect1.right < rect2.left || rect1.left > rect2.right || rect1.bottom < rect2.top || rect1.top > rect2.bottom);
+    }
+
+    function moveBloco() {
+      // Se o bloco se aproximar de Bob, ele desvia
+      const distanciaX = bobX - blocoX;
+      const distanciaY = bobY - blocoY;
+      const distancia = Math.sqrt(distanciaX * distanciaX + distanciaY * distanciaY);
+
+      if (distancia < 200) {
+        // Desvia do Bob
+        if (distanciaX < 0) blocoDX = -blocoSpeed;  // Bloco move para a esquerda
+        else blocoDX = blocoSpeed;  // Bloco move para a direita
+
+        if (distanciaY < 0) blocoDY = -blocoSpeed;  // Bloco move para cima
+        else blocoDY = blocoSpeed;  // Bloco move para baixo
+      } else {
+        // Movimento contínuo do bloco
+        blocoX += blocoDX;
+        blocoY += blocoDY;
+      }
+
+      // Limitar o movimento do bloco dentro da tela
+      if (blocoX <= 0 || blocoX >= window.innerWidth - bloco.offsetWidth) blocoDX = -blocoDX;
+      if (blocoY <= 0 || blocoY >= window.innerHeight - bloco.offsetHeight) blocoDY = -blocoDY;
+
+      bloco.style.left = `${blocoX}px`;
+      bloco.style.top = `${blocoY}px`;
+    }
+
+    setInterval(moveBloco, 10);
+
+    document.getElementById("opcao1").addEventListener("click", () => {
+      alert("Você escolheu Sim!");
+      pergunta.style.display = "none";
+      resposta.style.display = "none";
+    });
+
+    document.getElementById("opcao2").addEventListener("click", () => {
+      alert("Você escolheu Não!");
+      pergunta.style.display = "none";
+      resposta.style.display = "none";
+    });
+  </script>
+
+</body>
+</html>

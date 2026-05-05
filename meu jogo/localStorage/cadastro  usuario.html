@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro - Jogo da Aventura</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f4f4f4;
+    }
+    .container {
+      text-align: center;
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      width: 400px;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    input {
+      width: 80%;
+      padding: 8px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Cadastro - Jogo da Aventura</h1>
+    <form id="form-cadastro">
+      <input type="text" id="nome" placeholder="Digite seu nome" required />
+      <input type="number" id="idade" placeholder="Digite sua idade" required />
+      <button type="submit">Cadastrar</button>
+    </form>
+  </div>
+
+  <script>
+    // Quando o formulário for enviado, armazena os dados e redireciona para o resumo
+    document.getElementById('form-cadastro').addEventListener('submit', function(event) {
+      event.preventDefault();  // Previne o envio padrão do formulário
+      const nome = document.getElementById('nome').value;
+      const idade = document.getElementById('idade').value;
+
+      // Armazenar os dados no LocalStorage
+      localStorage.setItem('nome', nome);
+      localStorage.setItem('idade', idade);
+
+      // Redirecionar para a página de resumo
+      window.location.href = 'tela do login resumo.html';
+    });
+  </script>
+</body>
+</html>

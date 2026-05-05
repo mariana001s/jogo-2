@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Resumo - Jogo da Aventura</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f4f4f4;
+    }
+    .container {
+      text-align: center;
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      width: 600px;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    p {
+      font-size: 16px;
+      color: #555;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Resumo do Jogo</h1>
+    <p><strong>A Aventura de Bob: O Mistério da Ilha Perdida</strong></p>
+    <p>Bob, o famoso personagem animado, se aventura em uma ilha misteriosa cheia de enigmas e segredos. Prepare-se para ajudá-lo a enfrentar desafios e descobrir a verdade por trás da Ilha Perdida. Seu destino está nas suas mãos!</p>
+
+    <button id="comecar-jogo">Começar a Aventura</button>
+  </div>
+
+  <script>
+    // Quando o botão for clicado, redireciona para a página do jogo
+    document.getElementById('comecar-jogo').addEventListener('click', function() {
+      window.location.href = 'jogo.html'; // Página onde o jogo começa
+    });
+  </script>
+</body>
+</html>
